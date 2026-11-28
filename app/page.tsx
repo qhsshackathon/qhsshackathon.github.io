@@ -544,7 +544,7 @@ export default function Page() {
                 className="brand-logo" 
                 src="/qhss-hackathon-logo.png" 
                 alt="QHSS Hackathon logo" 
-                style={{ height: '48px', width: 'auto' }} // <-- Add this style to make it larger!
+                style={{ height: '80px', width: 'auto' }} // <-- Add this style to make it larger!
               />
             </a>
             <p>Make something worth<br />talking about.</p>
