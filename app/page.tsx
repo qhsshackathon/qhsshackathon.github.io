@@ -108,7 +108,7 @@ const faqs = [
 const sponsors = [
   {
     name: 'Art of Problem Solving',
-    logo: '/ArtofProblemSolvingLogo.svg',
+    logo: '/ArtofProblemSolvingLogo.png',
     url: 'https://artofproblemsolving.com',
   },
 ]
@@ -319,7 +319,11 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="section-pad sponsor-cta" id="sponsors">
+      <section 
+        className="section-pad sponsor-cta" 
+        id="sponsors"
+        style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '75vh' }}
+      >
         <div className="section-heading">
           <SectionLabel>04 / OUR SPONSORS</SectionLabel>
           <h2>Backed by<br /><span>builders &amp; leaders.</span></h2>
@@ -331,7 +335,8 @@ export default function Page() {
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
             gap: '1.5rem',
-            marginBottom: '3rem',
+            margin: 'auto 0',
+            width: '100%',
           }}
         >
           {sponsors.map((sponsor) => (
