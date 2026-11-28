@@ -108,8 +108,13 @@ const faqs = [
 const sponsors = [
   {
     name: 'Art of Problem Solving',
-    logo: '/ArtOfProblemSolvingLogo.jpg',
+    logo: '/aops-logo.svg', // Keep your existing AoPS filename
     url: 'https://artofproblemsolving.com',
+  },
+  {
+    name: 'Hack Club',
+    logo: '/hack-club-logo.png',
+    url: 'https://hackclub.com',
   },
 ]
 
@@ -352,9 +357,9 @@ export default function Page() {
                 justifyContent: 'center',
                 padding: '2rem',
                 borderRadius: '16px',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
-                background: 'rgba(255, 255, 255, 0.03)',
-                transition: 'transform 0.2s ease, border-color 0.2s ease',
+                border: '1px solid rgba(255, 255, 255, 0.2)',
+                background: '#ffffff',
+                transition: 'transform 0.2s ease, box-shadow 0.2s ease',
               }}
             >
               <img
