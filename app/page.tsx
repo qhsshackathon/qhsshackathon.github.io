@@ -108,7 +108,7 @@ const faqs = [
 const sponsors = [
   {
     name: 'Art of Problem Solving',
-    logo: '/aops-logo.svg', // Keep your existing AoPS filename
+    logo: '/aops-logo.svg',
     url: 'https://artofproblemsolving.com',
   },
   {
@@ -165,11 +165,33 @@ export default function Page() {
   const [member, setMember] = useState(0)
   const [lightbox, setLightbox] = useState<number | null>(null)
   const [openFaq, setOpenFaq] = useState(0)
+  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
 
   useEffect(() => {
     const timer = setInterval(() => setMember((value) => (value + 1) % members.length), 5000)
     return () => clearInterval(timer)
   }, [])
+
+  const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setFormStatus('submitting')
+    const formData = new FormData(e.currentTarget)
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      })
+      const data = await response.json()
+      if (data.success) {
+        setFormStatus('success')
+      } else {
+        setFormStatus('error')
+      }
+    } catch {
+      setFormStatus('error')
+    }
+  }
 
   return (
     <main>
@@ -182,8 +204,9 @@ export default function Page() {
           <a href="#format" onClick={() => setMenuOpen(false)}>Format</a>
           <a href="#sponsors" onClick={() => setMenuOpen(false)}>Sponsors</a>
           <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
+          <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         </div>
-        <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+        <a href="#register" className="nav-cta">Register <ArrowUpRight size={15} /></a>
         <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
       </nav>
 
@@ -330,7 +353,7 @@ export default function Page() {
         style={{ 
           display: 'flex', 
           flexDirection: 'column', 
-          gap: '3.5rem', // Adjust this number (e.g. 3.5rem, 4.5rem) to move the sponsor bar further down!
+          gap: '3.5rem', 
         }}
       >
         <div className="section-heading" style={{ marginBottom: 0 }}>
@@ -411,79 +434,105 @@ export default function Page() {
           <h2>Send us a<br /><span>message.</span></h2>
         </div>
         <div style={{ maxWidth: '600px', margin: '0 auto', background: 'rgba(255, 255, 255, 0.02)', padding: '2.5rem', borderRadius: '16px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-          <form 
-            action="https://api.web3forms.com/submit" 
-            method="POST"
-            style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
-          >
-            <input type="hidden" name="access_key" value="b63c418c-0c94-4972-9278-cd299a1a0d54" />
-            <input type="hidden" name="subject" value="New Message from QHSS Hackathon Website" />
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <label style={{ fontSize: '0.85rem', color: '#888', letterSpacing: '0.05em' }}>YOUR NAME</label>
-              <input 
-                type="text" 
-                name="name" 
-                required 
-                placeholder="Alex Smith"
-                style={{ 
-                  background: 'rgba(255, 255, 255, 0.05)', 
-                  border: '1px solid rgba(255, 255, 255, 0.15)', 
-                  padding: '0.85rem 1rem', 
-                  borderRadius: '8px', 
-                  color: '#fff',
-                  outline: 'none'
-                }} 
-              />
+          {formStatus === 'success' ? (
+            <div style={{ textAlign: 'center', padding: '2rem 1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem' }}>
+              <div style={{ width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(0, 255, 136, 0.15)', color: '#00ff88', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem' }}>
+                ✓
+              </div>
+              <h3 style={{ margin: 0, fontSize: '1.5rem', color: '#fff' }}>Message sent!</h3>
+              <p style={{ color: '#aaa', maxWidth: '400px', margin: 0 }}>
+                Thanks for reaching out to QHSS Hackathon. We’ll get back to you soon!
+              </p>
+              <button
+                type="button"
+                className="button secondary"
+                onClick={() => setFormStatus('idle')}
+                style={{ marginTop: '1rem', cursor: 'pointer' }}
+              >
+                Send another message
+              </button>
             </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <label style={{ fontSize: '0.85rem', color: '#888', letterSpacing: '0.05em' }}>YOUR EMAIL</label>
-              <input 
-                type="email" 
-                name="email" 
-                required 
-                placeholder="alex@example.com"
-                style={{ 
-                  background: 'rgba(255, 255, 255, 0.05)', 
-                  border: '1px solid rgba(255, 255, 255, 0.15)', 
-                  padding: '0.85rem 1rem', 
-                  borderRadius: '8px', 
-                  color: '#fff',
-                  outline: 'none'
-                }} 
-              />
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <label style={{ fontSize: '0.85rem', color: '#888', letterSpacing: '0.05em' }}>MESSAGE</label>
-              <textarea 
-                name="message" 
-                required 
-                rows={4}
-                placeholder="Ask us anything about the hackathon or sponsoring..."
-                style={{ 
-                  background: 'rgba(255, 255, 255, 0.05)', 
-                  border: '1px solid rgba(255, 255, 255, 0.15)', 
-                  padding: '0.85rem 1rem', 
-                  borderRadius: '8px', 
-                  color: '#fff',
-                  outline: 'none',
-                  resize: 'vertical'
-                }} 
-              />
-            </div>
-
-            <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
-
-            <button 
-              type="submit" 
-              className="button primary" 
-              style={{ marginTop: '0.5rem', width: '100%', justifyContent: 'center', cursor: 'pointer' }}
+          ) : (
+            <form 
+              onSubmit={handleContactSubmit}
+              style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
             >
-              Send Message <ArrowUpRight size={17} />
-            </button>
-          </form>
+              <input type="hidden" name="access_key" value="b63c418c-0c94-4972-9278-cd299a1a0d54" />
+              <input type="hidden" name="subject" value="New Message from QHSS Hackathon Website" />
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <label style={{ fontSize: '0.85rem', color: '#888', letterSpacing: '0.05em' }}>YOUR NAME</label>
+                <input 
+                  type="text" 
+                  name="name" 
+                  required 
+                  placeholder="Alex Smith"
+                  style={{ 
+                    background: 'rgba(255, 255, 255, 0.05)', 
+                    border: '1px solid rgba(255, 255, 255, 0.15)', 
+                    padding: '0.85rem 1rem', 
+                    borderRadius: '8px', 
+                    color: '#fff',
+                    outline: 'none'
+                  }} 
+                />
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <label style={{ fontSize: '0.85rem', color: '#888', letterSpacing: '0.05em' }}>YOUR EMAIL</label>
+                <input 
+                  type="email" 
+                  name="email" 
+                  required 
+                  placeholder="alex@example.com"
+                  style={{ 
+                    background: 'rgba(255, 255, 255, 0.05)', 
+                    border: '1px solid rgba(255, 255, 255, 0.15)', 
+                    padding: '0.85rem 1rem', 
+                    borderRadius: '8px', 
+                    color: '#fff',
+                    outline: 'none'
+                  }} 
+                />
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                <label style={{ fontSize: '0.85rem', color: '#888', letterSpacing: '0.05em' }}>MESSAGE</label>
+                <textarea 
+                  name="message" 
+                  required 
+                  rows={4}
+                  placeholder="Ask us anything about the hackathon or sponsoring..."
+                  style={{ 
+                    background: 'rgba(255, 255, 255, 0.05)', 
+                    border: '1px solid rgba(255, 255, 255, 0.15)', 
+                    padding: '0.85rem 1rem', 
+                    borderRadius: '8px', 
+                    color: '#fff',
+                    outline: 'none',
+                    resize: 'vertical'
+                  }} 
+                />
+              </div>
+
+              <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+
+              {formStatus === 'error' && (
+                <p style={{ color: '#ff6b6b', fontSize: '0.9rem', margin: 0 }}>
+                  Something went wrong. Please try again or email hack.athon.qhss@gmail.com directly.
+                </p>
+              )}
+
+              <button 
+                type="submit" 
+                disabled={formStatus === 'submitting'}
+                className="button primary" 
+                style={{ marginTop: '0.5rem', width: '100%', justifyContent: 'center', cursor: 'pointer', opacity: formStatus === 'submitting' ? 0.7 : 1 }}
+              >
+                {formStatus === 'submitting' ? 'Sending...' : <>Send Message <ArrowUpRight size={17} /></>}
+              </button>
+            </form>
+          )}
         </div>
       </section>
 
