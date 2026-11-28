@@ -544,7 +544,7 @@ export default function Page() {
                 className="brand-logo" 
                 src="/qhss-hackathon-logo.png" 
                 alt="QHSS Hackathon logo" 
-                style={{ height: '80px', width: 'auto', objectFit: 'contain' }}
+                style={{ height: '144px', width: 'auto', objectFit: 'contain' }}
               />
             </a>
             <p style={{ margin: 0 }}>Make something worth<br />talking about.</p>
