@@ -537,23 +537,22 @@ export default function Page() {
       </section>
 
       <footer className="footer section-pad" id="register">
-        <div className="footer-top">
-          <div>
+        <div className="footer-top" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '3rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <a href="#top" className="brand" aria-label="QHSS Hackathon home">
               <img 
                 className="brand-logo" 
                 src="/qhss-hackathon-logo.png" 
                 alt="QHSS Hackathon logo" 
-                style={{ height: '80px', width: 'auto' }} // <-- Add this style to make it larger!
+                style={{ height: '80px', width: 'auto', objectFit: 'contain' }}
               />
             </a>
-            <p>Make something worth<br />talking about.</p>
+            <p style={{ margin: 0 }}>Make something worth<br />talking about.</p>
           </div>
-          ...
-          <div className="footer-register">
+          <div className="footer-register" style={{ maxWidth: '500px' }}>
             <SectionLabel>READY TO SHIP?</SectionLabel>
             <h2>Your next idea<br /><span>starts here.</span></h2>
-            <a className="button primary" href="#contact">Register your interest <ArrowUpRight size={17} /></a>
+            <a className="button primary" href="#contact" style={{ display: 'inline-flex', marginTop: '1rem' }}>Register your interest <ArrowUpRight size={17} /></a>
           </div>
         </div>
         <div className="footer-bottom">
