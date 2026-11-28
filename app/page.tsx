@@ -108,7 +108,7 @@ const faqs = [
 const sponsors = [
   {
     name: 'Art of Problem Solving',
-    logo: '/ArtofProblemSolvingLogo.png',
+    logo: '/ArtOfProblemSolvingLogo.png',
     url: 'https://artofproblemsolving.com',
   },
 ]
