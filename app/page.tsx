@@ -183,7 +183,7 @@ export default function Page() {
           <a href="#sponsors" onClick={() => setMenuOpen(false)}>Sponsors</a>
           <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
         </div>
-        <a href="#register" className="nav-cta">Register <ArrowUpRight size={15} /></a>
+        <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
         <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
       </nav>
 
@@ -381,7 +381,7 @@ export default function Page() {
         {/* Become a Sponsor CTA */}
         <div className="sponsor-cta-body" style={{ marginTop: 0 }}>
           <p className="large-copy">Want to put your brand in the future? The next generation is already building—give them the tools and encouragement to go further.</p>
-          <a className="button primary" href="mailto:hack.athon.qhss@gmail.com">Become a sponsor <ArrowUpRight size={17} /></a>
+          <a className="button primary" href="#contact">Become a sponsor <ArrowUpRight size={17} /></a>
         </div>
       </section>
 
@@ -405,6 +405,88 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="section-pad contact-section" id="contact" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+        <div className="section-heading">
+          <SectionLabel>06 / GET IN TOUCH</SectionLabel>
+          <h2>Send us a<br /><span>message.</span></h2>
+        </div>
+        <div style={{ maxWidth: '600px', margin: '0 auto', background: 'rgba(255, 255, 255, 0.02)', padding: '2.5rem', borderRadius: '16px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+          <form 
+            action="https://api.web3forms.com/submit" 
+            method="POST"
+            style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
+          >
+            <input type="hidden" name="access_key" value="b63c418c-0c94-4972-9278-cd299a1a0d54" />
+            <input type="hidden" name="subject" value="New Message from QHSS Hackathon Website" />
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <label style={{ fontSize: '0.85rem', color: '#888', letterSpacing: '0.05em' }}>YOUR NAME</label>
+              <input 
+                type="text" 
+                name="name" 
+                required 
+                placeholder="Alex Smith"
+                style={{ 
+                  background: 'rgba(255, 255, 255, 0.05)', 
+                  border: '1px solid rgba(255, 255, 255, 0.15)', 
+                  padding: '0.85rem 1rem', 
+                  borderRadius: '8px', 
+                  color: '#fff',
+                  outline: 'none'
+                }} 
+              />
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <label style={{ fontSize: '0.85rem', color: '#888', letterSpacing: '0.05em' }}>YOUR EMAIL</label>
+              <input 
+                type="email" 
+                name="email" 
+                required 
+                placeholder="alex@example.com"
+                style={{ 
+                  background: 'rgba(255, 255, 255, 0.05)', 
+                  border: '1px solid rgba(255, 255, 255, 0.15)', 
+                  padding: '0.85rem 1rem', 
+                  borderRadius: '8px', 
+                  color: '#fff',
+                  outline: 'none'
+                }} 
+              />
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <label style={{ fontSize: '0.85rem', color: '#888', letterSpacing: '0.05em' }}>MESSAGE</label>
+              <textarea 
+                name="message" 
+                required 
+                rows={4}
+                placeholder="Ask us anything about the hackathon or sponsoring..."
+                style={{ 
+                  background: 'rgba(255, 255, 255, 0.05)', 
+                  border: '1px solid rgba(255, 255, 255, 0.15)', 
+                  padding: '0.85rem 1rem', 
+                  borderRadius: '8px', 
+                  color: '#fff',
+                  outline: 'none',
+                  resize: 'vertical'
+                }} 
+              />
+            </div>
+
+            <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} />
+
+            <button 
+              type="submit" 
+              className="button primary" 
+              style={{ marginTop: '0.5rem', width: '100%', justifyContent: 'center', cursor: 'pointer' }}
+            >
+              Send Message <ArrowUpRight size={17} />
+            </button>
+          </form>
+        </div>
+      </section>
+
       <footer className="footer section-pad" id="register">
         <div className="footer-top">
           <div>
@@ -414,7 +496,7 @@ export default function Page() {
           <div className="footer-register">
             <SectionLabel>READY TO SHIP?</SectionLabel>
             <h2>Your next idea<br /><span>starts here.</span></h2>
-            <a className="button primary" href="mailto:hack.athon.qhss@gmail.com">Register your interest <ArrowUpRight size={17} /></a>
+            <a className="button primary" href="#contact">Register your interest <ArrowUpRight size={17} /></a>
           </div>
         </div>
         <div className="footer-bottom">
