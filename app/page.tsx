@@ -330,10 +330,7 @@ export default function Page() {
         style={{ 
           display: 'flex', 
           flexDirection: 'column', 
-          justifyContent: 'space-between', 
-          paddingTop: '2rem',
-          paddingBottom: '2rem',
-          minHeight: '65vh' 
+          gap: '3.5rem', // Adjust this number (e.g. 3.5rem, 4.5rem) to move the sponsor bar further down!
         }}
       >
         <div className="section-heading" style={{ marginBottom: 0 }}>
@@ -348,8 +345,6 @@ export default function Page() {
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
             gap: '1.5rem',
             width: '100%',
-            marginTop: 'auto',
-            marginBottom: 'auto',
           }}
         >
           {sponsors.map((sponsor) => (
