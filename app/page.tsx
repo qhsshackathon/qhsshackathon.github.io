@@ -105,6 +105,14 @@ const faqs = [
   ['What are the prizes?', 'Awards across Communication, Beginner Software, Advanced Software, and Hardware—plus gear and bragging rights for a year.'],
 ]
 
+const sponsors = [
+  {
+    name: 'Art of Problem Solving',
+    logo: '/ArtofProblemSolvingLogo.svg',
+    url: 'https://artofproblemsolving.com',
+  },
+]
+
 function SectionLabel({ children }: { children: string }) {
   return <p className="section-label"><span />{children}</p>
 }
@@ -313,11 +321,53 @@ export default function Page() {
 
       <section className="section-pad sponsor-cta" id="sponsors">
         <div className="section-heading">
-          <SectionLabel>04 / FOR SPONSORS</SectionLabel>
-          <h2>Put your brand<br /><span>in the future.</span></h2>
+          <SectionLabel>04 / OUR SPONSORS</SectionLabel>
+          <h2>Backed by<br /><span>builders &amp; leaders.</span></h2>
         </div>
+
+        {/* Confirmed Sponsors Grid */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: '1.5rem',
+            marginBottom: '3rem',
+          }}
+        >
+          {sponsors.map((sponsor) => (
+            <a
+              key={sponsor.name}
+              href={sponsor.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={sponsor.name}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '2rem',
+                borderRadius: '16px',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                background: 'rgba(255, 255, 255, 0.03)',
+                transition: 'transform 0.2s ease, border-color 0.2s ease',
+              }}
+            >
+              <img
+                src={sponsor.logo}
+                alt={`${sponsor.name} logo`}
+                style={{
+                  maxHeight: '64px',
+                  maxWidth: '180px',
+                  objectFit: 'contain',
+                }}
+              />
+            </a>
+          ))}
+        </div>
+
+        {/* Become a Sponsor CTA */}
         <div className="sponsor-cta-body">
-          <p className="large-copy">The next generation is already building. Give them the tools, context, and encouragement to go further.</p>
+          <p className="large-copy">Want to put your brand in the future? The next generation is already building—give them the tools and encouragement to go further.</p>
           <a className="button primary" href="mailto:hack.athon.qhss@gmail.com">Become a sponsor <ArrowUpRight size={17} /></a>
         </div>
       </section>
