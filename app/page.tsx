@@ -539,9 +539,17 @@ export default function Page() {
       <footer className="footer section-pad" id="register">
         <div className="footer-top">
           <div>
-            <a href="#top" className="brand" aria-label="QHSS Hackathon home"><img className="brand-logo" src="/qhss-hackathon-logo.png" alt="QHSS Hackathon logo" /></a>
+            <a href="#top" className="brand" aria-label="QHSS Hackathon home">
+              <img 
+                className="brand-logo" 
+                src="/qhss-hackathon-logo.png" 
+                alt="QHSS Hackathon logo" 
+                style={{ height: '48px', width: 'auto' }} // <-- Add this style to make it larger!
+              />
+            </a>
             <p>Make something worth<br />talking about.</p>
           </div>
+          ...
           <div className="footer-register">
             <SectionLabel>READY TO SHIP?</SectionLabel>
             <h2>Your next idea<br /><span>starts here.</span></h2>
