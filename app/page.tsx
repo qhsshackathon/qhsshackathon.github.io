@@ -327,9 +327,16 @@ export default function Page() {
       <section 
         className="section-pad sponsor-cta" 
         id="sponsors"
-        style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minHeight: '75vh' }}
+        style={{ 
+          display: 'flex', 
+          flexDirection: 'column', 
+          justifyContent: 'space-between', 
+          paddingTop: '2rem',
+          paddingBottom: '2rem',
+          minHeight: '65vh' 
+        }}
       >
-        <div className="section-heading">
+        <div className="section-heading" style={{ marginBottom: 0 }}>
           <SectionLabel>04 / OUR SPONSORS</SectionLabel>
           <h2>Backed by<br /><span>builders &amp; leaders.</span></h2>
         </div>
@@ -340,8 +347,9 @@ export default function Page() {
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
             gap: '1.5rem',
-            margin: 'auto 0',
             width: '100%',
+            marginTop: 'auto',
+            marginBottom: 'auto',
           }}
         >
           {sponsors.map((sponsor) => (
@@ -376,7 +384,7 @@ export default function Page() {
         </div>
 
         {/* Become a Sponsor CTA */}
-        <div className="sponsor-cta-body">
+        <div className="sponsor-cta-body" style={{ marginTop: 0 }}>
           <p className="large-copy">Want to put your brand in the future? The next generation is already building—give them the tools and encouragement to go further.</p>
           <a className="button primary" href="mailto:hack.athon.qhss@gmail.com">Become a sponsor <ArrowUpRight size={17} /></a>
         </div>
