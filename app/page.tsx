@@ -127,7 +127,7 @@ function Countdown() {
 
   useEffect(() => {
     // Target: December 16, 2026, at 08:00:00 EST/EDT
-    const targetDate = new Date('2027-01-20T08:00:00-05:00').getTime()
+    const targetDate = new Date('2026-12-16T08:00:00-05:00').getTime()
 
     const updateCountdown = () => {
       const now = new Date().getTime()
@@ -222,7 +222,7 @@ export default function Page() {
             <a className="button secondary" href="#theme">Explore the event <ArrowDown size={16} /></a>
           </div>
           <div className="hero-meta">
-            <span><CalendarDays size={15} /> JAN 20, 2027 / 08:00 EDT</span>
+            <span><CalendarDays size={15} /> DEC 16, 2026 / 08:00 EDT</span>
             <span><MapPin size={15} /> QHSS / JAMAICA</span>
             <span><Clock3 size={15} /> 5-HOURS OF DEVELOPING</span>
           </div>
