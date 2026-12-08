@@ -126,7 +126,7 @@ function Countdown() {
   const [time, setTime] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 })
 
   useEffect(() => {
-    // Target: January 20, 2027, at 08:00:00 EST/EDT
+    // Target: December 16, 2026, at 08:00:00 EST/EDT
     const targetDate = new Date('2027-01-20T08:00:00-05:00').getTime()
 
     const updateCountdown = () => {
