@@ -26,6 +26,8 @@ import {
   Zap,
 } from 'lucide-react'
 
+const REGISTRATION_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfPki5SWrvhR-SiUcEr3zroiDHF_YPwp0pcACISlwYMOlElhw/viewform'
+
 const members = [
   { name: 'Qinghan Cheng', role: 'President', bio: "Hi guys, my name is Qinghan Cheng. I'm very excited to be the President of Hackathon for the 2026-2027 school year! Let's hope we have a nice year together. Fun fact: I like to draw.", image: 'https://qhsshackathon.github.io/QinghanHeadshot.png?auto=format&fit=crop&w=500&q=80' },
   { name: 'Sehaj Singh', role: 'Programming Director', bio: 'Really excited for the hackathon and the new hack hardware part of hack this year. Fun fact: I like Cha', image: 'https://qhsshackathon.github.io/SehajHeadshot.png?auto=format&fit=crop&w=500&q=80' },
@@ -428,9 +430,25 @@ export default function Page() {
         </div>
       </section>
 
+      <section className="section-pad register-section" id="register">
+        <div className="section-heading">
+          <SectionLabel>06 / REGISTER</SectionLabel>
+          <h2>Save your<br /><span>spot.</span></h2>
+        </div>
+        <div className="register-card">
+          <div className="register-copy">
+            <p className="large-copy">Registration is free and takes about two minutes. Scan the QR code or use the button to open the form.</p>
+            <a className="button primary" href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer">Open registration form <ArrowUpRight size={17} /></a>
+          </div>
+          <a className="register-qr" href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer" aria-label="Open the registration form">
+            <img src="/registration-qr.png" alt="QR code linking to the QHSS Hackathon registration form" />
+          </a>
+        </div>
+      </section>
+
       <section className="section-pad contact-section" id="contact" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
         <div className="section-heading">
-          <SectionLabel>06 / GET IN TOUCH</SectionLabel>
+          <SectionLabel>07 / GET IN TOUCH</SectionLabel>
           <h2>Send us a<br /><span>message.</span></h2>
         </div>
         <div style={{ maxWidth: '600px', margin: '0 auto', background: 'rgba(255, 255, 255, 0.02)', padding: '2.5rem', borderRadius: '16px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
@@ -536,7 +554,7 @@ export default function Page() {
         </div>
       </section>
 
-      <footer className="footer section-pad" id="register">
+      <footer className="footer section-pad">
         <div className="footer-top" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '3rem' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <a href="#top" className="brand" aria-label="QHSS Hackathon home">
@@ -552,7 +570,7 @@ export default function Page() {
           <div className="footer-register" style={{ maxWidth: '500px' }}>
             <SectionLabel>READY TO SHIP?</SectionLabel>
             <h2>Your next idea<br /><span>starts here.</span></h2>
-            <a className="button primary" href="#contact" style={{ display: 'inline-flex', marginTop: '1rem' }}>Register your interest <ArrowUpRight size={17} /></a>
+            <a className="button primary" href={REGISTRATION_URL} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-flex', marginTop: '1rem' }}>Register now <ArrowUpRight size={17} /></a>
           </div>
         </div>
         <div className="footer-bottom">
