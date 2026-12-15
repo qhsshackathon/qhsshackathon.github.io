@@ -11,7 +11,6 @@ import {
   BriefcaseBusiness,
   Clock3,
   Code2,
-  Cpu,
   Mail,
   MapPin,
   Menu,
@@ -19,11 +18,8 @@ import {
   Minus,
   Plus,
   Sparkles,
-  Terminal,
-  Trophy,
   Users,
   X,
-  Zap,
 } from 'lucide-react'
 
 const REGISTRATION_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfPki5SWrvhR-SiUcEr3zroiDHF_YPwp0pcACISlwYMOlElhw/viewform'
@@ -47,64 +43,70 @@ const gallery = [
 ]
 
 const formatSteps = [
-  ['01', 'Goal', 'Develop an idea, product, or vision that strengthens the connection between teachers and parents or between students and parents, helping families become more informed, involved, and connected to the school community.'],
-  ['02', 'Build', 'Teams of 2 to 4 build around the Winter Hackathon topic—Parent-Teacher & Student-Parent Connection—across four award categories. The build window follows the familiar hackathon format unless the board changes it: around 5 hours.'],
-  ['03', 'Presentations + prizes', 'Every team submits an ~4-minute video and presents their work, explains their choices, and answers judge questions. Scores are tallied and prizes go out at the end.'],
+  ['01', 'Understand the challenge', 'Create an idea or product that improves the Parent ↔ Teacher and Parent ↔ Student connection. Think about who needs it, what communication problem it solves, and whether people can use it easily.'],
+  ['02', 'Develop your idea', 'Build a solution in the format that makes sense for your team. It could be a software concept, a working program, a hardware prototype, a 3D model, CAD design, or a combination.'],
+  ['03', 'Record your video', 'Submit a video no longer than 2 minutes and 30 seconds. Explain the problem, introduce your idea, show how it works, and describe what comes next.'],
 ]
 
 const tracks = [
   [
     'COMMUNICATION',
     'Best Communication Award',
-    'It will be evaluated based on the video. The video will be approximately 4 minutes. The award will be based on how evenly they spread their section in the video and how deeply and feasible their project is.',
+    'Judged through the team video: how evenly the team divides the presentation, and how thoughtful, detailed, and feasible the project idea is.',
   ],
   [
-    'SOFTWARE: BEGINNER',
-    'Beginner Software Award',
-    'This award is based on how impressive a team’s innovation is as an idea and a pitch instead of coding or implementation capacity, demonstrating how a team’s innovation and use of software allowed for an effective project. Intended for teams who create a presentation, sketch, or anything that enables parent-teacher or student-parent connection effectively without heavy software/systems.',
-  ],
-  [
-    'SOFTWARE: ADVANCED',
-    'Advanced Software Award',
-    'This sectional award is based on how well you build the software—actual coding implementation and software output that works as a product, not just a pitch. Fundamentally: how much actual code did you write, how well can it work as a product, and is it an effective software implementation of your idea?',
+    'SOFTWARE',
+    'Software Award',
+    'Focuses on the idea and the pitch. A slide deck, sketch, or outline can communicate the solution; heavy coding is not required.',
   ],
   [
     'HARDWARE',
     'Hardware Award',
-    'This award recognizes teams that put together the digital and physical world—most effectively integrating 3D modeling or CAD to build or demonstrate their solution. Evaluated on how easily the hardware interacts with software, creativity, and effectiveness.',
+    'Recognizes projects using 3D models, CAD, or circuits. Consider how the physical hardware connects and works with software.',
+  ],
+  [
+    'OVERALL',
+    'Best Overall Award',
+    'Recognizes the project with the strongest overall potential, considering its communication, software, and hardware elements.',
   ],
 ]
 
-const awards = [
-  'Best Communication Award',
-  'Beginner Software Award',
-  'Advanced Software Award',
-  'Hardware Award',
+const additionalAwards = [
+  ['Best UI Award', 'Visual appeal and an interface that is easy to access and use.'],
+  ['Most Creative Award', 'An original, imaginative idea with distinctive features.'],
+  ['Most Accessible Award', 'A feasible, inclusive solution with clear features that anyone can use.'],
+  ['Highest Scalability', 'The strongest potential to continue and grow beyond the hackathon.'],
+  ['Best Planning Award', 'The thought and preparation invested in the project.'],
+  ['Best Slide Deck', 'The clearest and most engaging slideshow.'],
 ]
 
-const rubric = [
-  ['It works', '25', 'The project runs live or functions as a clear, cohesive prototype.'],
-  ['Justification', '25', 'Why this problem, why this approach, and what the team would change with more time.'],
-  ['Implementation / Craft', '20', 'Code quality, CAD/3D design, or pitch depth—and every member can explain their part.'],
-  ['Theme fit', '15', 'How directly the project boosts parent-teacher and student-parent connection and day-to-day involvement.'],
-  ['Presentation', '15', 'Evenly distributed ~4-minute video/demo, clear delivery, and strong answers to questions.'],
+// The dedicated Video Guide slide says 2:30 maximum. Another awards slide mentions
+// an approximately 4-minute video; this page follows the explicit Video Guide breakdown.
+const videoGuide = [
+  ['Problem', '30 sec', 'Explain the communication problem your project addresses.'],
+  ['Your idea', '30 sec', 'Introduce your solution and what it is meant to do.'],
+  ['How does it work?', '60 sec', 'Demonstrate the idea, product, or prototype.'],
+  ['What’s next?', '30 sec', 'Explain the next steps or how the project could develop.'],
 ]
 
 const schedule = [
-  ['08:00', 'Check-in + breakfast', 'Grab a badge, meet your team, and get your first caffeine fix.'],
-  ['09:00', 'Opening ceremony', 'Rules, prompts, prizes, and the official countdown.'],
-  ['10:00', 'Build begins', 'Turn the blank canvas into something useful, weird, or both.'],
-  ['15:00', 'Presentations + judging', 'Four minutes to present, two minutes for judge questions.'],
-  ['17:00', 'Showcase + awards', 'See the semester’s work, celebrate every launch, and award the winners.'],
+  ['8:00–8:45', 'Period 1 · Doors open', 'Students enter the gym, settle in, and find their teams.'],
+  ['8:47–9:34', 'Period 2 · Welcome and theme', 'Warm-up, introduction of the slides and theme, plan for the day, Q&A, team discussion, and guest speaker.'],
+  ['9:37–11:58', 'Periods 3–5 · Build', 'Teams begin building their projects.'],
+  ['12:01–12:46', 'Period 6 · Lunch', 'Students may go to the lunch room for food before returning for final presentations. Lunch is only during Period 6.'],
+  ['12:48–1:33', 'Period 7 · Submission and semifinal selection', 'Final code and videos are due. Judges review submissions and select 7–8 teams for the on-stage final. Teams are told whether they qualify.'],
+  ['1:36–2:00', 'Period 8 · Final demos and awards', 'Final demos, judging, and awards. The four category winners qualify for the district hackathon.'],
 ]
+
+const judges = ['Qinghan', 'Sehaj', 'Shayaan', 'Sofia', 'Caleb']
 
 const faqs = [
   ['Who can participate?', 'Any student with a drive to build and willingness to learn. No prior experience required.'],
-  ['Do I need experience?', 'Not at all. With tracks like the Beginner Software Award and Best Communication Award, you can compete with a strong concept, sketch, or pitch—or dive into full code and CAD hardware.'],
+  ['Do I need experience?', 'No. The Software Award can recognize a strong idea and pitch; heavy coding is not required. Hardware and software implementations are also welcome.'],
   ['Do I need a team?', 'Come solo or bring up to three friends. We can also make balanced groups based on experience levels.'],
-  ['What should I bring?', 'A laptop, charger, water bottle, and anything that helps you think. We provide food, Wi-Fi, and good energy.'],
-  ['Is it free?', 'Yes. Registration is completely free thanks to our community sponsors.'],
-  ['What are the prizes?', 'Awards across Communication, Beginner Software, Advanced Software, and Hardware—plus gear and bragging rights for a year.'],
+  ['What should the video include?', 'A maximum 2:30 video: 30 seconds for the problem, 30 seconds for your idea, 60 seconds showing how it works, and 30 seconds for what comes next.'],
+  ['What are the awards?', 'Best Communication, Software, Hardware, and Best Overall, along with additional awards for UI, creativity, accessibility, scalability, planning, and slide decks.'],
+  ['What are the prizes?', 'The slideshow lists laptops, headphones, blind boxes, plushies, and other prizes.'],
 ]
 
 const sponsors = [
@@ -204,6 +206,7 @@ export default function Page() {
           <a href="#theme" onClick={() => setMenuOpen(false)}>Theme</a>
           <a href="#people" onClick={() => setMenuOpen(false)}>People</a>
           <a href="#format" onClick={() => setMenuOpen(false)}>Format</a>
+          <a href="#event-day" onClick={() => setMenuOpen(false)}>Schedule</a>
           <a href="#sponsors" onClick={() => setMenuOpen(false)}>Sponsors</a>
           <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
@@ -218,7 +221,7 @@ export default function Page() {
         <div className="hero-copy">
           <div className="eyebrow"><span className="live-dot" />WINTER HACKATHON / PARENT-TEACHER &amp; STUDENT-PARENT CONNECTION</div>
           <h1>Build what<br /><em>matters.</em><span className="cursor">_</span></h1>
-          <p className="hero-sub">5 hours. One challenge: Parent-Teacher &amp; Student-Parent Connection. 4 Awards.</p>
+          <p className="hero-sub">One challenge: Parent ↔ Teacher and Parent ↔ Student Connection. Four main awards. One day to build something that matters.</p>
           <div className="hero-actions">
             <a className="button primary" href="#register">Register now <ArrowUpRight size={17} /></a>
             <a className="button secondary" href="#theme">Explore the event <ArrowDown size={16} /></a>
@@ -226,7 +229,7 @@ export default function Page() {
           <div className="hero-meta">
             <span><CalendarDays size={15} /> DEC 16, 2026 / 08:00 EDT</span>
             <span><MapPin size={15} /> QHSS / JAMAICA</span>
-            <span><Clock3 size={15} /> 5-HOURS OF DEVELOPING</span>
+            <span><Clock3 size={15} /> 08:00 AM–2:00 PM</span>
           </div>
         </div>
         <div className="countdown-wrap">
@@ -242,24 +245,24 @@ export default function Page() {
         </div>
         <div className="about-content">
           <div className="about-intro">
-            <p className="large-copy">QHSS Hackathon is where students stop waiting for permission and start making things.</p>
-            <p>Hosted by QHSS Hack Club and the Hackathon Committee, we bring together high school builders of every skill level for one unforgettable day of learning, collaboration, and shipping. No grades. No gatekeeping. Just a room full of people who want to see what is possible.</p>
+            <p className="large-copy">We are the QHSS Hackathon Committee. Our goal is to give students a real place to experiment with coding, build projects, and work through problems as a team.</p>
+            <p>Through coding and spreading STEM, we want to increase interest in STEM and computer science at our school. The Winter Hackathon gives students a shared challenge and a place to turn their ideas into something they can present.</p>
             <a className="text-link" href="#register">Get in the room <ArrowRight size={16} /></a>
           </div>
           <div className="stat-grid">
-            <div><b>100<span>+</span></b><small>hackers</small></div>
-            <div><b>5</b><small>hours</small></div>
-            <div><b>~$1K</b><small>in prizes</small></div>
-            <div><b>4</b><small>awards crowned</small></div>
+            <div><b>4</b><small>main awards</small></div>
+            <div><b>2:30</b><small>video limit</small></div>
+            <div><b>7–8</b><small>finalist teams</small></div>
+            <div><b>4</b><small>district qualifiers</small></div>
           </div>
         </div>
         <div className="beginner-card" id="theme">
           <div className="icon-box"><Users /></div>
           <div>
-            <SectionLabel>WINTER HACKATHON / TOPIC: PARENT-TEACHER &amp; STUDENT-PARENT CONNECTION</SectionLabel>
+            <SectionLabel>WINTER HACKATHON / TOPIC: PARENT ↔ TEACHER &amp; PARENT ↔ STUDENT CONNECTION</SectionLabel>
             <h3>Context &amp; Goal</h3>
-            <p style={{ marginBottom: '12px' }}><strong style={{ color: '#eaf3ed' }}>Context:</strong> Even in a world shaped by digital media, communication between teachers and parents can still fall short. Parents may not have a clear picture of what is happening at school, how their children are performing day to day, or the stress they are experiencing. This gap can also exist between students and their parents, leaving families without the information they need to offer meaningful support.</p>
-            <p><strong style={{ color: '#eaf3ed' }}>Goal:</strong> Develop an idea, product, or vision that strengthens the connection between teachers and parents or between students and parents, helping families become more informed, involved, and connected to the school community.</p>
+            <p style={{ marginBottom: '12px' }}><strong style={{ color: '#eaf3ed' }}>Context:</strong> Even in the world of digital media, the connection between teachers and parents can still be lacking when it comes to what is happening at school and students’ day-to-day performance. There can also be a lack of communication between students and parents. Many parents do not know enough about their children’s performance at school or the stress they experience, which can make it harder for them to provide the support students need.</p>
+            <p><strong style={{ color: '#eaf3ed' }}>Goal:</strong> Make an idea, product, or vision that strengthens the connection between parents and teachers or between students and parents, helping everyone become more involved in the school community.</p>
           </div>
           <ArrowUpRight className="corner-arrow" />
         </div>
@@ -328,23 +331,105 @@ export default function Page() {
         </div>
         <div className="judging-grid">
           <div>
-            <SectionLabel>JUDGING</SectionLabel>
-            <h3>~4 minute video.<br /><span>2 minutes of questions.</span></h3>
-            <p>Videos are evaluated on how evenly team members split their sections and how deeply and feasibly their project addresses parent-teacher and student-parent connection.</p>
+            <SectionLabel>FOUR MAIN AWARDS</SectionLabel>
+            <h3>Build an idea<br /><span>with real potential.</span></h3>
+            <p>The four main award categories recognize communication, software, hardware, and the project’s overall potential. The four category winners move on to qualify for the district hackathon.</p>
             <div className="award-list">
-              <p>Winter Hackathon Awards</p>
-              {awards.map((award) => <span key={award}>{award}</span>)}
+              <p>Prizes listed in the slideshow</p>
+              <span>Laptops</span>
+              <span>Headphones</span>
+              <span>Blind boxes</span>
+              <span>Plushies and more</span>
             </div>
           </div>
-          <div className="rubric">
-            <div className="rubric-row rubric-head"><span>Category</span><span>Points</span><span>What judges look for</span></div>
-            {rubric.map(([category, points, criteria]) => (
-              <div className="rubric-row" key={category}>
-                <strong>{category}</strong>
-                <b>{points}</b>
-                <span>{criteria}</span>
+          <div>
+            <SectionLabel>VIDEO GUIDE · 2:30 MAXIMUM</SectionLabel>
+            <div className="rubric">
+              <div className="rubric-row rubric-head"><span>Video section</span><span>Time</span><span>What to include</span></div>
+            {videoGuide.map(([section, time, description]) => (
+              <div className="rubric-row" key={section}>
+                <strong>{section}</strong>
+                <b>{time}</b>
+                <span>{description}</span>
               </div>
-            ))}
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="tracks-heading" style={{ marginTop: '3rem' }}>
+          <SectionLabel>ADDITIONAL AWARDS</SectionLabel>
+          <p>These awards recognize specific strengths beyond the four main categories.</p>
+        </div>
+        <div className="track-grid">
+          {additionalAwards.map(([title, description]) => (
+            <article className="track-card" key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+        <div className="tracks-heading" style={{ marginTop: '3rem' }}>
+          <SectionLabel>KEY QUESTIONS TO CONSIDER</SectionLabel>
+          <p>Use these questions while developing your project.</p>
+        </div>
+        <div className="track-grid">
+          <article className="track-card">
+            <span className="track-name">01 / AUDIENCE</span>
+            <h3>Who is it for?</h3>
+            <p>Think about a parent who works nights or a teacher with too many classes. Keep the people who will use your project in mind.</p>
+          </article>
+          <article className="track-card">
+            <span className="track-name">02 / PROBLEM</span>
+            <h3>What’s the actual problem?</h3>
+            <p>There are already many apps. Ask why they are not being used and why they do not solve the communication problem.</p>
+          </article>
+          <article className="track-card">
+            <span className="track-name">03 / ACCESSIBILITY</span>
+            <h3>How accessible is it?</h3>
+            <p>Make the experience easy to navigate. People should not have to struggle just to open or use the tool.</p>
+          </article>
+        </div>
+        <div className="beginner-card" style={{ marginTop: '2rem' }}>
+          <div className="icon-box"><Sparkles /></div>
+          <div>
+            <SectionLabel>EXAMPLE CONCEPT</SectionLabel>
+            <h3>A teacher’s post-it, delivered to your phone.</h3>
+            <p>The slideshow’s example: a teacher sticks a post-it, and it appears on the family’s fridge—or, more practically, on their phone. Use it as inspiration, not as a required solution.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad format-section" id="event-day">
+        <div className="section-heading">
+          <SectionLabel>04 / EVENT DAY</SectionLabel>
+          <h2>From doors open<br /><span>to the final demo.</span></h2>
+        </div>
+        <div className="tracks-heading">
+          <SectionLabel>DECEMBER 16 · EVENT SCHEDULE</SectionLabel>
+          <p>The schedule follows the school-day periods listed in the presentation.</p>
+        </div>
+        <div className="format-steps">
+          {schedule.map(([time, title, description], index) => (
+            <article className="format-step" key={title}>
+              <span className="format-number">0{index + 1}</span>
+              <div>
+                <span className="track-name">{time}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="judging-grid" style={{ marginTop: '3rem' }}>
+          <div>
+            <SectionLabel>GUEST SPEAKER</SectionLabel>
+            <h3>Liam Corcoran</h3>
+            <p>The Knowledge Society NYC · Director &amp; Founder of oK</p>
+          </div>
+          <div>
+            <SectionLabel>JUDGES</SectionLabel>
+            <h3>Meet the judging panel.</h3>
+            <p>{judges.join(' · ')}</p>
           </div>
         </div>
       </section>
@@ -359,7 +444,7 @@ export default function Page() {
         }}
       >
         <div className="section-heading" style={{ marginBottom: 0 }}>
-          <SectionLabel>04 / OUR SPONSORS</SectionLabel>
+          <SectionLabel>05 / OUR SPONSORS</SectionLabel>
           <h2>Backed by<br /><span>builders &amp; leaders.</span></h2>
         </div>
 
@@ -413,7 +498,7 @@ export default function Page() {
       <section className="section-pad faq-section" id="faq">
         <div className="section-heading split">
           <div>
-            <SectionLabel>05 / QUESTIONS, ANSWERED</SectionLabel>
+            <SectionLabel>06 / QUESTIONS, ANSWERED</SectionLabel>
             <h2>Good to<br /><span>know.</span></h2>
           </div>
           <MessageCircle className="faq-icon" />
@@ -432,7 +517,7 @@ export default function Page() {
 
       <section className="section-pad register-section" id="register">
         <div className="section-heading">
-          <SectionLabel>06 / REGISTER</SectionLabel>
+          <SectionLabel>07 / REGISTER</SectionLabel>
           <h2>Save your<br /><span>spot.</span></h2>
         </div>
         <div className="register-card">
@@ -448,7 +533,7 @@ export default function Page() {
 
       <section className="section-pad contact-section" id="contact" style={{ borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
         <div className="section-heading">
-          <SectionLabel>07 / GET IN TOUCH</SectionLabel>
+          <SectionLabel>08 / GET IN TOUCH</SectionLabel>
           <h2>Send us a<br /><span>message.</span></h2>
         </div>
         <div style={{ maxWidth: '600px', margin: '0 auto', background: 'rgba(255, 255, 255, 0.02)', padding: '2.5rem', borderRadius: '16px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
