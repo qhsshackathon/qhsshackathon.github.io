@@ -253,7 +253,7 @@ export default function Page() {
             <div><b>4</b><small>main awards</small></div>
             <div><b>2:30</b><small>video limit</small></div>
             <div><b>7–8</b><small>finalist teams</small></div>
-            <div><b>4</b><small>district qualifiers</small></div>
+            <div><b>4</b><small>district qualified teams</small></div>
           </div>
         </div>
         <div className="beginner-card" id="theme">
